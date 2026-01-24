@@ -3,7 +3,7 @@ name: Build LK for S1S
 on:
   push:
     tags:
-      - 'v*'
+      - 'lk'
   workflow_dispatch:
 
 jobs:
@@ -18,6 +18,24 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y build-essential git gcc g++ make bc flex bison
+
+    - name: Set up Python 2.7
+      run: |
+        # 安装 Python 2.7
+        sudo apt-get install -y python2.7 python2.7-dev python-is-python2
+        
+        # 将 python 命令指向 Python 2.7
+        sudo update-alternatives --install /usr/bin/python python /usr/bin/python2.7 1
+        sudo update-alternatives --set python /usr/bin/python2.7
+        
+        # 安装 pip for Python 2.7
+        curl -O https://bootstrap.pypa.io/pip/2.7/get-pip.py
+        python get-pip.py
+        rm get-pip.py
+        
+        # 验证 Python 版本
+        python --version
+        pip --version
 
     - name: Build LK
       run: make S1S
