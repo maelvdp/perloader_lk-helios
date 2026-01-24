@@ -18,6 +18,9 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y build-essential git gcc g++ make bc flex bison gcc-arm-linux-gnueabi g++-arm-linux-gnueabi
+        sudo ln -sf /usr/bin/arm-linux-gnueabi-gcc /usr/bin/arm-linux-androideabi-gcc
+        sudo ln -sf /usr/bin/arm-linux-gnueabi-g++ /usr/bin/arm-linux-androideabi-g++
+        ls -la /usr/bin/arm-linux-androideabi-*
 
     - name: Set up Python 2.7
       run: |
