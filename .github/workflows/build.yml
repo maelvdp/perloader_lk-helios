@@ -1,0 +1,37 @@
+name: Build LK for S1S
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y build-essential git gcc g++ make bc flex bison
+
+    - name: Build LK
+      run: make S1S
+
+    - name: Compress build output
+      run: |
+        tar -czf lk-s1s-build.tar.gz -C build-S1S .
+
+    - name: Create release
+      uses: softprops/action-gh-release@v1
+      with:
+        files: lk-s1s-build.tar.gz
+        tag_name: ${{ github.ref_name }}
+        name: LK S1S Build
+        body: "LK S1S build output"
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
